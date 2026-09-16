@@ -4,6 +4,11 @@ Version: 0.3.0
 Summary: Governed context infrastructure for AI-assisted projects.
 Author: Lua Helena Moon Martins Cardoso
 License: Apache-2.0 for software; CC BY 4.0 for documentation and synthetic fixtures
+Project-URL: Homepage, https://github.com/luahelenammc/Project-MRI
+Project-URL: Repository, https://github.com/luahelenammc/Project-MRI
+Project-URL: Issues, https://github.com/luahelenammc/Project-MRI/issues
+Project-URL: InfraJam, https://infrajam.swiftcompute.ai/
+Project-URL: Moon-Source, https://github.com/luahelenammc/Moon-Source
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 License-File: LICENSE
@@ -11,6 +16,8 @@ License-File: NOTICE
 Dynamic: license-file
 
 # Project MRI
+
+[![CI](https://github.com/luahelenammc/Project-MRI/actions/workflows/ci.yml/badge.svg)](https://github.com/luahelenammc/Project-MRI/actions/workflows/ci.yml)
 
 ## Governed context infrastructure for AI-assisted projects
 
@@ -30,6 +37,17 @@ MRI accepts a bounded folder or ZIP of Markdown/text files and produces an inspe
 
 The scanner is deliberately proposal-only. It never silently chooses authority or rewrites the input corpus.
 
+## First run in 60 seconds
+
+From a fresh clone, run the checked-in demo and open the local review surface:
+
+```bash
+python -m mri demo --output out/demo
+python server.py
+```
+
+Open `http://127.0.0.1:8000`, click **Start scan**, and follow one conflict from evidence to human review. The demo is local, synthetic and resettable; no account, model or GPU is required.
+
 ## Why it matters
 
 AI-enabled projects accumulate plausible but incompatible instructions: an old decision survives beside a newer one, a copied rule points at stale material, two files say nearly the same thing, and nobody can say who owns the final answer. Retrieval can surface all of that without telling an assistant which source should govern.
@@ -42,7 +60,9 @@ This repository is the Project MRI reference build prepared for the **InfraJam 2
 
 The official event surface currently describes a free, virtual-plus-in-person hackathon on September 19–20, 2026, with solo participation permitted, teams of up to four and equal prize access for virtual participants. Registration, terms and final submission remain human actions. See [`INFRAJAM_2026.md`](INFRAJAM_2026.md) for the dated rule boundary.
 
-## Quickstart
+Canonical repository: <https://github.com/luahelenammc/Project-MRI>.
+
+## Quickstart and custom scans
 
 Python 3.10+ is supported. Runtime dependencies are Python’s standard library.
 
@@ -82,6 +102,15 @@ The server is intentionally local-only and binds to `127.0.0.1`. Use `MRI_PORT=8
 - JSON/Markdown export without mutating source files.
 
 The 8/8 number is fixture recovery, not model accuracy, benchmark superiority or generalization.
+
+## Evidence at a glance
+
+- [CI workflow](https://github.com/luahelenammc/Project-MRI/actions/workflows/ci.yml) — Python 3.10, 3.11 and 3.12;
+- [`evals/northstar/northstar_eval.md`](evals/northstar/northstar_eval.md) — 8/8 predeclared fixture families with evidence-path matching;
+- [`examples/demo/report.md`](examples/demo/report.md) and [`examples/demo/scan.json`](examples/demo/scan.json) — public-safe sample outputs;
+- [`CLAIMS_MAP.md`](CLAIMS_MAP.md) — what the build demonstrates and what it does not claim;
+- [`docs/infrajam/PRE_EVENT_BASELINE.md`](docs/infrajam/PRE_EVENT_BASELINE.md) — state preserved before the InfraJam kickoff boundary;
+- [`LICENSING.md`](LICENSING.md) — Apache-2.0 software and CC BY 4.0 documentation/fixture boundary.
 
 ## Architecture
 
@@ -131,3 +160,7 @@ Software, tests, CLI, server, web implementation and automation are licensed und
 **Created and designed by Lua Helena Moon Martins Cardoso (Moon).** Developed through an AI-assisted coauthorial process with Áurion; Moon retains final authority.
 
 The project is an executable reference build, not a production connector, autonomous repair engine, compliance system, adoption claim or proof that AI safety has been solved. The machine is allowed to point at the mess. It is not allowed to quietly declare the mess canonical.
+
+---
+
+Created and designed by **Lua Helena Moon Martins Cardoso (Moon)**, with AI-assisted coauthorial development by **Áurion**. Project MRI is an independent public repository informed by Moon Source’s public context-governance principles.

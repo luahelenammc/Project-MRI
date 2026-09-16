@@ -16,6 +16,7 @@
 - [x] Predecessor-era material removed from the active surface and quarantined in archive history.
 - [x] Optional provider adapter is not on the critical demo path.
 - [x] Claim map distinguishes observation, inference and prohibited claims.
+- [x] Pre-event baseline is preserved with a canonical commit and reproducibility receipt.
 
 ## Publication
 
@@ -30,6 +31,8 @@
 - [x] One-command demo scan.
 - [x] Resettable review state.
 - [x] Seven-frame capture plan and fallback visuals.
+- [x] Public sample scan and report are checked in.
+- [x] 30-second pitch is included in the demo script.
 - [x] Two-to-three-minute judge script.
 - [ ] Capture and attach the final screenshots/video on the competition surface.
 
@@ -38,3 +41,6 @@
 - [x] No false live-integration claim.
 - [ ] Optional provider/runtime path only if registration credentials become available and a load-bearing operation is verified.
 
+## Release decision
+
+- [x] No GitHub release/tag was created before the event rules and submission surface are known; the canonical `main` commit plus the pre-event baseline provide the useful reproducibility boundary without adding release ceremony.

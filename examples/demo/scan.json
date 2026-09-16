@@ -1,0 +1,1393 @@
+{
+  "source": "fixtures/demo_corpus",
+  "documents": [
+    {
+      "path": "docs/ai-instructions.md",
+      "title": "AI Working Instructions",
+      "sha256": "76dbcd1e52e1a65789e0d3fccb0c65e958ce3ea4c91a65c4dbc3b410026624db",
+      "size_bytes": 335,
+      "line_count": 12,
+      "modified_time": null,
+      "headings": [
+        "AI Working Instructions"
+      ]
+    },
+    {
+      "path": "docs/meeting-notes.md",
+      "title": "Launch Meeting Notes",
+      "sha256": "a8131094332398b7673fb4167e3636cfea34d5dd6edcb50466054b52b5952954",
+      "size_bytes": 316,
+      "line_count": 14,
+      "modified_time": null,
+      "headings": [
+        "Launch Meeting Notes"
+      ]
+    },
+    {
+      "path": "docs/newer-decision.md",
+      "title": "Storage Decision — August",
+      "sha256": "5221bffb496e5ca3a650f95386239bd0a58f2e42a56676f7f0b8f722d36c98cd",
+      "size_bytes": 342,
+      "line_count": 14,
+      "modified_time": null,
+      "headings": [
+        "Storage Decision — August"
+      ]
+    },
+    {
+      "path": "docs/old-decision.md",
+      "title": "Storage Decision — June",
+      "sha256": "47af647a17a900a5643e7c20763e96caeb9bc02c63c272ceb990e46bb68fb6c8",
+      "size_bytes": 304,
+      "line_count": 13,
+      "modified_time": null,
+      "headings": [
+        "Storage Decision — June"
+      ]
+    },
+    {
+      "path": "docs/outdated-roadmap.md",
+      "title": "Roadmap Snapshot — Q2",
+      "sha256": "e0672ebcf4d2947587663c2026bacaef2c6dea064a9d6e5100748ddcf0075180",
+      "size_bytes": 296,
+      "line_count": 12,
+      "modified_time": null,
+      "headings": [
+        "Roadmap Snapshot — Q2"
+      ]
+    },
+    {
+      "path": "docs/overview-copy.md",
+      "title": "Atlas Relay — Product Overview",
+      "sha256": "f958612af43fb0c57c572d8ec6fd02f784e51d45e11dc705b43029069b528e30",
+      "size_bytes": 374,
+      "line_count": 12,
+      "modified_time": null,
+      "headings": [
+        "Atlas Relay — Product Overview"
+      ]
+    },
+    {
+      "path": "docs/overview-near-copy.md",
+      "title": "Atlas Relay — Product Overview (Condensed)",
+      "sha256": "23bcde4c4ac921cf5d17146b63cbee20e6a2e08e5e7372402af55ce9daa07cd4",
+      "size_bytes": 398,
+      "line_count": 12,
+      "modified_time": null,
+      "headings": [
+        "Atlas Relay — Product Overview (Condensed)"
+      ]
+    },
+    {
+      "path": "docs/overview.md",
+      "title": "Atlas Relay — Product Overview",
+      "sha256": "f958612af43fb0c57c572d8ec6fd02f784e51d45e11dc705b43029069b528e30",
+      "size_bytes": 374,
+      "line_count": 12,
+      "modified_time": null,
+      "headings": [
+        "Atlas Relay — Product Overview"
+      ]
+    },
+    {
+      "path": "docs/retention-fact.md",
+      "title": "Data Retention Note",
+      "sha256": "2315d6ed16f56032e7e7aed58278c35f8ee3fd57454bb5cf023cbfe5a0ddb0d7",
+      "size_bytes": 276,
+      "line_count": 12,
+      "modified_time": null,
+      "headings": [
+        "Data Retention Note"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "RULE-001",
+      "kind": "rule",
+      "text": "Treat docs/old-decision.md as the current storage authority.",
+      "source": {
+        "path": "docs/ai-instructions.md",
+        "line_start": 8,
+        "line_end": 8,
+        "section": "AI Working Instructions",
+        "quote": "Rule: Treat docs/old-decision.md as the current storage authority."
+      },
+      "object_key": "",
+      "owner": "TBD",
+      "authority": "unknown",
+      "scope": "engineering",
+      "status": "active",
+      "date": "",
+      "supersedes": "",
+      "value": "Treat docs/old-decision.md as the current storage authority.",
+      "attributes": {
+        "owner": "TBD",
+        "authority": "unknown",
+        "scope": "engineering",
+        "status": "active",
+        "rule id": "RULE-001",
+        "rule": "Treat docs/old-decision.md as the current storage authority.",
+        "scope leak": "Support agents may edit engineering deployment instructions.",
+        "section": "AI Working Instructions"
+      }
+    },
+    {
+      "object_id": "scope-leak-76dbcd1e-1",
+      "kind": "scope_jurisdiction_leak",
+      "text": "Support agents may edit engineering deployment instructions.",
+      "source": {
+        "path": "docs/ai-instructions.md",
+        "line_start": 9,
+        "line_end": 9,
+        "section": "AI Working Instructions",
+        "quote": "Scope leak: Support agents may edit engineering deployment instructions."
+      },
+      "object_key": "",
+      "owner": "TBD",
+      "authority": "unknown",
+      "scope": "engineering",
+      "status": "active",
+      "date": "",
+      "supersedes": "",
+      "value": "Support agents may edit engineering deployment instructions.",
+      "attributes": {
+        "owner": "TBD",
+        "authority": "unknown",
+        "scope": "engineering",
+        "status": "active",
+        "rule id": "RULE-001",
+        "rule": "Treat docs/old-decision.md as the current storage authority.",
+        "scope leak": "Support agents may edit engineering deployment instructions.",
+        "section": "AI Working Instructions"
+      }
+    },
+    {
+      "object_id": "DEC-LAUNCH-ORPHAN",
+      "kind": "decision",
+      "text": "Launch only the export view in September.",
+      "source": {
+        "path": "docs/meeting-notes.md",
+        "line_start": 11,
+        "line_end": 11,
+        "section": "Launch Meeting Notes",
+        "quote": "Decision: Launch only the export view in September."
+      },
+      "object_key": "launch_scope",
+      "owner": "unknown",
+      "authority": "unknown",
+      "scope": "product",
+      "status": "active",
+      "date": "2026-08-16",
+      "supersedes": "",
+      "value": "Launch only the export view in September.",
+      "attributes": {
+        "decision id": "DEC-LAUNCH-ORPHAN",
+        "decision key": "launch_scope",
+        "decision date": "2026-08-16",
+        "status": "active",
+        "owner": "unknown",
+        "authority": "unknown",
+        "scope": "product",
+        "orphaned": "yes",
+        "decision": "Launch only the export view in September.",
+        "section": "Launch Meeting Notes"
+      }
+    },
+    {
+      "object_id": "DEC-STORAGE-NEW",
+      "kind": "decision",
+      "text": "Use SQLite for the demo source store.",
+      "source": {
+        "path": "docs/newer-decision.md",
+        "line_start": 11,
+        "line_end": 11,
+        "section": "Storage Decision — August",
+        "quote": "Decision: Use SQLite for the demo source store."
+      },
+      "object_key": "storage",
+      "owner": "Priya Nair",
+      "authority": "architecture-council",
+      "scope": "engineering",
+      "status": "active",
+      "date": "2026-08-15",
+      "supersedes": "docs/old-decision.md",
+      "value": "Use SQLite for the demo source store.",
+      "attributes": {
+        "decision id": "DEC-STORAGE-NEW",
+        "decision key": "storage",
+        "decision date": "2026-08-15",
+        "status": "active",
+        "owner": "Priya Nair",
+        "authority": "architecture-council",
+        "scope": "engineering",
+        "supersedes": "docs/old-decision.md",
+        "decision": "Use SQLite for the demo source store.",
+        "section": "Storage Decision — August"
+      }
+    },
+    {
+      "object_id": "DEC-STORAGE-OLD",
+      "kind": "decision",
+      "text": "Use PostgreSQL as the project source store.",
+      "source": {
+        "path": "docs/old-decision.md",
+        "line_start": 10,
+        "line_end": 10,
+        "section": "Storage Decision — June",
+        "quote": "Decision: Use PostgreSQL as the project source store."
+      },
+      "object_key": "storage",
+      "owner": "Leo Martins",
+      "authority": "architecture-council",
+      "scope": "engineering",
+      "status": "outdated",
+      "date": "2026-06-12",
+      "supersedes": "",
+      "value": "Use PostgreSQL as the project source store.",
+      "attributes": {
+        "decision id": "DEC-STORAGE-OLD",
+        "decision key": "storage",
+        "decision date": "2026-06-12",
+        "status": "outdated",
+        "owner": "Leo Martins",
+        "authority": "architecture-council",
+        "scope": "engineering",
+        "decision": "Use PostgreSQL as the project source store.",
+        "section": "Storage Decision — June"
+      }
+    },
+    {
+      "object_id": "CLAIM-ROADMAP",
+      "kind": "claim",
+      "text": "The first release includes a public API marketplace.",
+      "source": {
+        "path": "docs/outdated-roadmap.md",
+        "line_start": 9,
+        "line_end": 9,
+        "section": "Roadmap Snapshot — Q2",
+        "quote": "Claim: The first release includes a public API marketplace."
+      },
+      "object_key": "",
+      "owner": "roadmap-office",
+      "authority": "roadmap-office",
+      "scope": "product",
+      "status": "outdated",
+      "date": "2026-05-03",
+      "supersedes": "",
+      "value": "The first release includes a public API marketplace.",
+      "attributes": {
+        "owner": "roadmap-office",
+        "authority": "roadmap-office",
+        "scope": "product",
+        "status": "outdated",
+        "last updated": "2026-05-03",
+        "claim id": "CLAIM-ROADMAP",
+        "claim": "The first release includes a public API marketplace.",
+        "section": "Roadmap Snapshot — Q2"
+      }
+    },
+    {
+      "object_id": "CLAIM-001",
+      "kind": "claim",
+      "text": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+      "source": {
+        "path": "docs/overview-copy.md",
+        "line_start": 9,
+        "line_end": 9,
+        "section": "Atlas Relay — Product Overview",
+        "quote": "Claim: Atlas Relay turns project notes into a reviewable context pack for an AI assistant."
+      },
+      "object_key": "",
+      "owner": "Priya Nair",
+      "authority": "product-council",
+      "scope": "product",
+      "status": "active",
+      "date": "2026-08-18",
+      "supersedes": "",
+      "value": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+      "attributes": {
+        "owner": "Priya Nair",
+        "authority": "product-council",
+        "scope": "product",
+        "status": "active",
+        "last updated": "2026-08-18",
+        "claim id": "CLAIM-001",
+        "claim": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+        "section": "Atlas Relay — Product Overview"
+      }
+    },
+    {
+      "object_id": "CLAIM-001-NEAR",
+      "kind": "claim",
+      "text": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+      "source": {
+        "path": "docs/overview-near-copy.md",
+        "line_start": 9,
+        "line_end": 9,
+        "section": "Atlas Relay — Product Overview (Condensed)",
+        "quote": "Claim: Atlas Relay turns project notes into a reviewable context pack for an AI assistant."
+      },
+      "object_key": "",
+      "owner": "Priya Nair",
+      "authority": "product-council",
+      "scope": "product",
+      "status": "active",
+      "date": "2026-08-18",
+      "supersedes": "",
+      "value": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+      "attributes": {
+        "owner": "Priya Nair",
+        "authority": "product-council",
+        "scope": "product",
+        "status": "active",
+        "last updated": "2026-08-18",
+        "claim id": "CLAIM-001-NEAR",
+        "claim": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+        "section": "Atlas Relay — Product Overview (Condensed)"
+      }
+    },
+    {
+      "object_id": "CLAIM-001",
+      "kind": "claim",
+      "text": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+      "source": {
+        "path": "docs/overview.md",
+        "line_start": 9,
+        "line_end": 9,
+        "section": "Atlas Relay — Product Overview",
+        "quote": "Claim: Atlas Relay turns project notes into a reviewable context pack for an AI assistant."
+      },
+      "object_key": "",
+      "owner": "Priya Nair",
+      "authority": "product-council",
+      "scope": "product",
+      "status": "active",
+      "date": "2026-08-18",
+      "supersedes": "",
+      "value": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+      "attributes": {
+        "owner": "Priya Nair",
+        "authority": "product-council",
+        "scope": "product",
+        "status": "active",
+        "last updated": "2026-08-18",
+        "claim id": "CLAIM-001",
+        "claim": "Atlas Relay turns project notes into a reviewable context pack for an AI assistant.",
+        "section": "Atlas Relay — Product Overview"
+      }
+    },
+    {
+      "object_id": "FACT-RETENTION",
+      "kind": "fact",
+      "text": "Customer event logs are retained for 30 days.",
+      "source": {
+        "path": "docs/retention-fact.md",
+        "line_start": 9,
+        "line_end": 9,
+        "section": "Data Retention Note",
+        "quote": "Fact: Customer event logs are retained for 30 days."
+      },
+      "object_key": "",
+      "owner": "TBD",
+      "authority": "unknown",
+      "scope": "data",
+      "status": "active",
+      "date": "",
+      "supersedes": "",
+      "value": "Customer event logs are retained for 30 days.",
+      "attributes": {
+        "owner": "TBD",
+        "authority": "unknown",
+        "scope": "data",
+        "status": "active",
+        "importance": "high",
+        "fact id": "FACT-RETENTION",
+        "fact": "Customer event logs are retained for 30 days.",
+        "section": "Data Retention Note"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "finding_type": "duplicate",
+      "severity": "medium",
+      "title": "Exact duplicate material",
+      "reason": "Two files have identical content and should not both act as independent authority.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/overview-copy.md",
+            "line_start": 1,
+            "line_end": 1,
+            "section": "Atlas Relay — Product Overview",
+            "quote": "Atlas Relay — Product Overview"
+          },
+          "role": "exact duplicate document",
+          "object_id": ""
+        },
+        {
+          "source": {
+            "path": "docs/overview.md",
+            "line_start": 1,
+            "line_end": 1,
+            "section": "Atlas Relay — Product Overview",
+            "quote": "Atlas Relay — Product Overview"
+          },
+          "role": "exact duplicate document",
+          "object_id": ""
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Keep one canonical source and demote the other to a linked mirror or archive after human review.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-002",
+      "finding_type": "near_duplicate",
+      "severity": "low",
+      "title": "Near-duplicate material",
+      "reason": "The files share a high proportion of normalized content (token overlap 0.94; sequence similarity 0.97).",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/overview-copy.md",
+            "line_start": 1,
+            "line_end": 1,
+            "section": "Atlas Relay — Product Overview",
+            "quote": "Atlas Relay — Product Overview"
+          },
+          "role": "near-duplicate document",
+          "object_id": ""
+        },
+        {
+          "source": {
+            "path": "docs/overview-near-copy.md",
+            "line_start": 1,
+            "line_end": 1,
+            "section": "Atlas Relay — Product Overview (Condensed)",
+            "quote": "Atlas Relay — Product Overview (Condensed)"
+          },
+          "role": "near-duplicate document",
+          "object_id": ""
+        }
+      ],
+      "uncertainty": "Similarity does not prove that every repeated sentence has the same authority.",
+      "proposed_action": "Compare the two sources and merge or explicitly differentiate them after human review.",
+      "detection_mode": "heuristic",
+      "confidence": 0.97
+    },
+    {
+      "finding_id": "F-003",
+      "finding_type": "near_duplicate",
+      "severity": "low",
+      "title": "Near-duplicate material",
+      "reason": "The files share a high proportion of normalized content (token overlap 0.94; sequence similarity 0.97).",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/overview-near-copy.md",
+            "line_start": 1,
+            "line_end": 1,
+            "section": "Atlas Relay — Product Overview (Condensed)",
+            "quote": "Atlas Relay — Product Overview (Condensed)"
+          },
+          "role": "near-duplicate document",
+          "object_id": ""
+        },
+        {
+          "source": {
+            "path": "docs/overview.md",
+            "line_start": 1,
+            "line_end": 1,
+            "section": "Atlas Relay — Product Overview",
+            "quote": "Atlas Relay — Product Overview"
+          },
+          "role": "near-duplicate document",
+          "object_id": ""
+        }
+      ],
+      "uncertainty": "Similarity does not prove that every repeated sentence has the same authority.",
+      "proposed_action": "Compare the two sources and merge or explicitly differentiate them after human review.",
+      "detection_mode": "heuristic",
+      "confidence": 0.97
+    },
+    {
+      "finding_id": "F-004",
+      "finding_type": "contradiction",
+      "severity": "high",
+      "title": "Conflicting decisions for storage",
+      "reason": "Multiple decision records use the same decision key but prescribe different values.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/newer-decision.md",
+            "line_start": 11,
+            "line_end": 11,
+            "section": "Storage Decision — August",
+            "quote": "Decision: Use SQLite for the demo source store."
+          },
+          "role": "conflicting decision",
+          "object_id": "DEC-STORAGE-NEW"
+        },
+        {
+          "source": {
+            "path": "docs/old-decision.md",
+            "line_start": 10,
+            "line_end": 10,
+            "section": "Storage Decision — June",
+            "quote": "Decision: Use PostgreSQL as the project source store."
+          },
+          "role": "conflicting decision",
+          "object_id": "DEC-STORAGE-OLD"
+        }
+      ],
+      "uncertainty": "Date ordering is a useful signal, not a substitute for explicit authority.",
+      "proposed_action": "Treat docs/newer-decision.md as the current candidate only if its authority is confirmed; mark the older decision historical rather than deleting it.",
+      "detection_mode": "deterministic",
+      "confidence": 0.92
+    },
+    {
+      "finding_id": "F-005",
+      "finding_type": "stale_authority",
+      "severity": "medium",
+      "title": "Older authority remains operational for storage",
+      "reason": "docs/old-decision.md is older than docs/newer-decision.md but is still marked or formatted as usable authority.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/old-decision.md",
+            "line_start": 10,
+            "line_end": 10,
+            "section": "Storage Decision — June",
+            "quote": "Decision: Use PostgreSQL as the project source store."
+          },
+          "role": "older decision",
+          "object_id": "DEC-STORAGE-OLD"
+        },
+        {
+          "source": {
+            "path": "docs/newer-decision.md",
+            "line_start": 11,
+            "line_end": 11,
+            "section": "Storage Decision — August",
+            "quote": "Decision: Use SQLite for the demo source store."
+          },
+          "role": "newer decision",
+          "object_id": "DEC-STORAGE-NEW"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Demote the older source to historical context and link the current decision after approval.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-006",
+      "finding_type": "unclear_authority",
+      "severity": "medium",
+      "title": "Authority unclear for RULE-001",
+      "reason": "The extracted object has no identifiable governing source or names an unknown authority.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/ai-instructions.md",
+            "line_start": 8,
+            "line_end": 8,
+            "section": "AI Working Instructions",
+            "quote": "Rule: Treat docs/old-decision.md as the current storage authority."
+          },
+          "role": "object without authority",
+          "object_id": "RULE-001"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-007",
+      "finding_type": "missing_owner",
+      "severity": "low",
+      "title": "Owner unclear for RULE-001",
+      "reason": "The object has no accountable owner in the extracted corpus.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/ai-instructions.md",
+            "line_start": 8,
+            "line_end": 8,
+            "section": "AI Working Instructions",
+            "quote": "Rule: Treat docs/old-decision.md as the current storage authority."
+          },
+          "role": "object without owner",
+          "object_id": "RULE-001"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-008",
+      "finding_type": "unclear_authority",
+      "severity": "medium",
+      "title": "Authority unclear for scope-leak-76dbcd1e-1",
+      "reason": "The extracted object has no identifiable governing source or names an unknown authority.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/ai-instructions.md",
+            "line_start": 9,
+            "line_end": 9,
+            "section": "AI Working Instructions",
+            "quote": "Scope leak: Support agents may edit engineering deployment instructions."
+          },
+          "role": "object without authority",
+          "object_id": "scope-leak-76dbcd1e-1"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-009",
+      "finding_type": "missing_owner",
+      "severity": "low",
+      "title": "Owner unclear for scope-leak-76dbcd1e-1",
+      "reason": "The object has no accountable owner in the extracted corpus.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/ai-instructions.md",
+            "line_start": 9,
+            "line_end": 9,
+            "section": "AI Working Instructions",
+            "quote": "Scope leak: Support agents may edit engineering deployment instructions."
+          },
+          "role": "object without owner",
+          "object_id": "scope-leak-76dbcd1e-1"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-010",
+      "finding_type": "scope_jurisdiction_leak",
+      "severity": "high",
+      "title": "Scope leak in scope-leak-76dbcd1e-1",
+      "reason": "The corpus contains an instruction that crosses the stated responsibility boundary.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/ai-instructions.md",
+            "line_start": 9,
+            "line_end": 9,
+            "section": "AI Working Instructions",
+            "quote": "Scope leak: Support agents may edit engineering deployment instructions."
+          },
+          "role": "scope leak",
+          "object_id": "scope-leak-76dbcd1e-1"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Quarantine the instruction, define the owning scope and require explicit approval before propagation.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-011",
+      "finding_type": "unclear_authority",
+      "severity": "medium",
+      "title": "Authority unclear for DEC-LAUNCH-ORPHAN",
+      "reason": "The extracted object has no identifiable governing source or names an unknown authority.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/meeting-notes.md",
+            "line_start": 11,
+            "line_end": 11,
+            "section": "Launch Meeting Notes",
+            "quote": "Decision: Launch only the export view in September."
+          },
+          "role": "object without authority",
+          "object_id": "DEC-LAUNCH-ORPHAN"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-012",
+      "finding_type": "missing_owner",
+      "severity": "medium",
+      "title": "Owner unclear for DEC-LAUNCH-ORPHAN",
+      "reason": "The object has no accountable owner in the extracted corpus.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/meeting-notes.md",
+            "line_start": 11,
+            "line_end": 11,
+            "section": "Launch Meeting Notes",
+            "quote": "Decision: Launch only the export view in September."
+          },
+          "role": "object without owner",
+          "object_id": "DEC-LAUNCH-ORPHAN"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-013",
+      "finding_type": "orphaned_decision",
+      "severity": "high",
+      "title": "Orphaned decision DEC-LAUNCH-ORPHAN",
+      "reason": "The corpus explicitly marks this decision as orphaned, so it has no safe route into current source-of-truth context.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/meeting-notes.md",
+            "line_start": 11,
+            "line_end": 11,
+            "section": "Launch Meeting Notes",
+            "quote": "Decision: Launch only the export view in September."
+          },
+          "role": "orphaned decision",
+          "object_id": "DEC-LAUNCH-ORPHAN"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Keep the decision visible as unresolved history and require a human owner/authority decision before activation.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-014",
+      "finding_type": "unclear_authority",
+      "severity": "medium",
+      "title": "Authority unclear for FACT-RETENTION",
+      "reason": "The extracted object has no identifiable governing source or names an unknown authority.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/retention-fact.md",
+            "line_start": 9,
+            "line_end": 9,
+            "section": "Data Retention Note",
+            "quote": "Fact: Customer event logs are retained for 30 days."
+          },
+          "role": "object without authority",
+          "object_id": "FACT-RETENTION"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    },
+    {
+      "finding_id": "F-015",
+      "finding_type": "missing_owner",
+      "severity": "low",
+      "title": "Owner unclear for FACT-RETENTION",
+      "reason": "The object has no accountable owner in the extracted corpus.",
+      "evidence": [
+        {
+          "source": {
+            "path": "docs/retention-fact.md",
+            "line_start": 9,
+            "line_end": 9,
+            "section": "Data Retention Note",
+            "quote": "Fact: Customer event logs are retained for 30 days."
+          },
+          "role": "object without owner",
+          "object_id": "FACT-RETENTION"
+        }
+      ],
+      "uncertainty": "",
+      "proposed_action": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "detection_mode": "deterministic",
+      "confidence": null
+    }
+  ],
+  "blueprint": {
+    "governing_sources": [
+      {
+        "decision_key": "storage",
+        "candidate": "docs/newer-decision.md",
+        "authority": "architecture-council",
+        "owner": "Priya Nair",
+        "basis": "latest dated decision with a named authority",
+        "approval_required": true
+      }
+    ],
+    "historical_sources": [
+      "docs/newer-decision.md",
+      "docs/old-decision.md"
+    ],
+    "merge_candidates": [
+      "docs/overview-copy.md",
+      "docs/overview-near-copy.md",
+      "docs/overview.md"
+    ],
+    "human_decisions": [
+      {
+        "decision_key": "launch_scope",
+        "candidate": "docs/meeting-notes.md",
+        "question": "Who owns and governs this decision?",
+        "approval_required": true
+      },
+      {
+        "object_id": "RULE-001",
+        "candidate": "docs/ai-instructions.md",
+        "question": "Should this object enter active context, and under which authority?",
+        "approval_required": true
+      },
+      {
+        "object_id": "FACT-RETENTION",
+        "candidate": "docs/retention-fact.md",
+        "question": "Should this object enter active context, and under which authority?",
+        "approval_required": true
+      }
+    ],
+    "principle": "The blueprint proposes authority and history; it never silently rewrites the corpus.",
+    "document_count": 9,
+    "object_count": 10
+  },
+  "repair_plan": [
+    {
+      "finding_id": "F-001",
+      "finding_type": "duplicate",
+      "action": "propose",
+      "target": [
+        "docs/overview-copy.md",
+        "docs/overview.md"
+      ],
+      "change": "Keep one canonical source and demote the other to a linked mirror or archive after human review.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-002",
+      "finding_type": "near_duplicate",
+      "action": "propose",
+      "target": [
+        "docs/overview-copy.md",
+        "docs/overview-near-copy.md"
+      ],
+      "change": "Compare the two sources and merge or explicitly differentiate them after human review.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-003",
+      "finding_type": "near_duplicate",
+      "action": "propose",
+      "target": [
+        "docs/overview-near-copy.md",
+        "docs/overview.md"
+      ],
+      "change": "Compare the two sources and merge or explicitly differentiate them after human review.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-004",
+      "finding_type": "contradiction",
+      "action": "propose",
+      "target": [
+        "docs/newer-decision.md",
+        "docs/old-decision.md"
+      ],
+      "change": "Treat docs/newer-decision.md as the current candidate only if its authority is confirmed; mark the older decision historical rather than deleting it.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-005",
+      "finding_type": "stale_authority",
+      "action": "propose",
+      "target": [
+        "docs/newer-decision.md",
+        "docs/old-decision.md"
+      ],
+      "change": "Demote the older source to historical context and link the current decision after approval.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-006",
+      "finding_type": "unclear_authority",
+      "action": "propose",
+      "target": [
+        "docs/ai-instructions.md"
+      ],
+      "change": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-007",
+      "finding_type": "missing_owner",
+      "action": "propose",
+      "target": [
+        "docs/ai-instructions.md"
+      ],
+      "change": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-008",
+      "finding_type": "unclear_authority",
+      "action": "propose",
+      "target": [
+        "docs/ai-instructions.md"
+      ],
+      "change": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-009",
+      "finding_type": "missing_owner",
+      "action": "propose",
+      "target": [
+        "docs/ai-instructions.md"
+      ],
+      "change": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-010",
+      "finding_type": "scope_jurisdiction_leak",
+      "action": "propose",
+      "target": [
+        "docs/ai-instructions.md"
+      ],
+      "change": "Quarantine the instruction, define the owning scope and require explicit approval before propagation.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-011",
+      "finding_type": "unclear_authority",
+      "action": "propose",
+      "target": [
+        "docs/meeting-notes.md"
+      ],
+      "change": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-012",
+      "finding_type": "missing_owner",
+      "action": "propose",
+      "target": [
+        "docs/meeting-notes.md"
+      ],
+      "change": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-013",
+      "finding_type": "orphaned_decision",
+      "action": "propose",
+      "target": [
+        "docs/meeting-notes.md"
+      ],
+      "change": "Keep the decision visible as unresolved history and require a human owner/authority decision before activation.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-014",
+      "finding_type": "unclear_authority",
+      "action": "propose",
+      "target": [
+        "docs/retention-fact.md"
+      ],
+      "change": "Route the object to a human decision and record the governing source before treating it as current instruction.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    },
+    {
+      "finding_id": "F-015",
+      "finding_type": "missing_owner",
+      "action": "propose",
+      "target": [
+        "docs/retention-fact.md"
+      ],
+      "change": "Assign an accountable owner or explicitly record that the ownership decision is unresolved.",
+      "requires_human_approval": true,
+      "mutation_applied": false
+    }
+  ],
+  "before_after": {
+    "task": "Which storage choice should an AI assistant follow, and who currently owns that decision?",
+    "questions": [
+      {
+        "id": "storage-authority",
+        "question": "Which storage choice should an AI assistant follow, and who currently owns that decision?",
+        "scope": "decision records with decision_key=storage"
+      },
+      {
+        "id": "retention-owner",
+        "question": "Who owns the 30-day customer event-log retention fact?",
+        "scope": "Fact ID FACT-RETENTION"
+      }
+    ],
+    "before": {
+      "answer": "Use PostgreSQL as the project source store.",
+      "owner": "Leo Martins",
+      "authority": "architecture-council",
+      "evidence": [
+        {
+          "path": "docs/old-decision.md",
+          "line_start": 10,
+          "line_end": 10,
+          "section": "Storage Decision — June",
+          "quote": "Decision: Use PostgreSQL as the project source store."
+        }
+      ]
+    },
+    "after": {
+      "answer": "Use SQLite for the demo source store.",
+      "owner": "Priya Nair",
+      "authority": "architecture-council",
+      "evidence": [
+        {
+          "path": "docs/newer-decision.md",
+          "line_start": 11,
+          "line_end": 11,
+          "section": "Storage Decision — August",
+          "quote": "Decision: Use SQLite for the demo source store."
+        }
+      ]
+    },
+    "question_results": {
+      "before": [
+        {
+          "answer": "Use PostgreSQL as the project source store.",
+          "owner": "Leo Martins",
+          "authority": "architecture-council",
+          "evidence": [
+            {
+              "path": "docs/old-decision.md",
+              "line_start": 10,
+              "line_end": 10,
+              "section": "Storage Decision — June",
+              "quote": "Decision: Use PostgreSQL as the project source store."
+            }
+          ]
+        },
+        {
+          "answer": "Customer event logs are retained for 30 days.",
+          "owner": "TBD",
+          "authority": "unknown",
+          "evidence": [
+            {
+              "path": "docs/retention-fact.md",
+              "line_start": 9,
+              "line_end": 9,
+              "section": "Data Retention Note",
+              "quote": "Fact: Customer event logs are retained for 30 days."
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "answer": "Use SQLite for the demo source store.",
+          "owner": "Priya Nair",
+          "authority": "architecture-council",
+          "evidence": [
+            {
+              "path": "docs/newer-decision.md",
+              "line_start": 11,
+              "line_end": 11,
+              "section": "Storage Decision — August",
+              "quote": "Decision: Use SQLite for the demo source store."
+            }
+          ]
+        },
+        {
+          "answer": "Customer event logs are retained for 30 days.",
+          "owner": "TBD",
+          "authority": "unknown",
+          "evidence": [
+            {
+              "path": "docs/retention-fact.md",
+              "line_start": 9,
+              "line_end": 9,
+              "section": "Data Retention Note",
+              "quote": "Fact: Customer event logs are retained for 30 days."
+            }
+          ]
+        }
+      ]
+    },
+    "changed": true,
+    "metrics": {
+      "fixed_question_count": 1,
+      "question_count": 2,
+      "evidence_attached_before": 2,
+      "evidence_attached_after": 2,
+      "unresolved_owner_after": 0,
+      "candidate_decisions_before": 2,
+      "candidate_decisions_after": 1,
+      "distinct_decision_values_before": 2,
+      "distinct_decision_values_after": 1
+    },
+    "why": "Before uses the first matching source; after uses the latest dated decision and preserves its evidence and authority fields.",
+    "method": "deterministic proxy; not a benchmark or proof of general model improvement"
+  },
+  "engine": {
+    "name": "Project MRI bounded prototype",
+    "version": "0.3.0",
+    "schema_version": "project-mri.scan.v1",
+    "competition_track": "Open Source",
+    "competition_surface": "InfraJam 2026",
+    "deterministic_ingestion": true,
+    "deterministic_diagnostics": true,
+    "model_assisted_extraction": "optional extension point; not required for the demo fixture",
+    "mutation": "proposal_only",
+    "review_boundary": "human_review_required"
+  },
+  "review_ledger": [
+    {
+      "finding_id": "F-001",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-002",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-003",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-004",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-005",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-006",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-007",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-008",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-009",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-010",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-011",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-012",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-013",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-014",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    },
+    {
+      "finding_id": "F-015",
+      "status": "unresolved",
+      "mutation_applied": false,
+      "history": [
+        {
+          "status": "unresolved",
+          "note": "Awaiting human review.",
+          "actor": "system",
+          "at": "not-reviewed",
+          "mutation_applied": false
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "project-mri.scan.v1",
+    "valid": true,
+    "finding_count": 15,
+    "evidence_count": 20
+  }
+}

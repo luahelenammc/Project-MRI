@@ -20,6 +20,17 @@ MRI accepts a bounded folder or ZIP of Markdown/text files and produces an inspe
 
 The scanner is deliberately proposal-only. It never silently chooses authority or rewrites the input corpus.
 
+## First run in 60 seconds
+
+From a fresh clone, run the checked-in demo and open the local review surface:
+
+```bash
+python -m mri demo --output out/demo
+python server.py
+```
+
+Open `http://127.0.0.1:8000`, click **Start scan**, and follow one conflict from evidence to human review. The demo is local, synthetic and resettable; no account, model or GPU is required.
+
 ## Why it matters
 
 AI-enabled projects accumulate plausible but incompatible instructions: an old decision survives beside a newer one, a copied rule points at stale material, two files say nearly the same thing, and nobody can say who owns the final answer. Retrieval can surface all of that without telling an assistant which source should govern.
@@ -34,7 +45,7 @@ The official event surface currently describes a free, virtual-plus-in-person ha
 
 Canonical repository: <https://github.com/luahelenammc/Project-MRI>.
 
-## Quickstart
+## Quickstart and custom scans
 
 Python 3.10+ is supported. Runtime dependencies are Python’s standard library.
 
@@ -74,6 +85,15 @@ The server is intentionally local-only and binds to `127.0.0.1`. Use `MRI_PORT=8
 - JSON/Markdown export without mutating source files.
 
 The 8/8 number is fixture recovery, not model accuracy, benchmark superiority or generalization.
+
+## Evidence at a glance
+
+- [CI workflow](https://github.com/luahelenammc/Project-MRI/actions/workflows/ci.yml) — Python 3.10, 3.11 and 3.12;
+- [`evals/northstar/northstar_eval.md`](evals/northstar/northstar_eval.md) — 8/8 predeclared fixture families with evidence-path matching;
+- [`examples/demo/report.md`](examples/demo/report.md) and [`examples/demo/scan.json`](examples/demo/scan.json) — public-safe sample outputs;
+- [`CLAIMS_MAP.md`](CLAIMS_MAP.md) — what the build demonstrates and what it does not claim;
+- [`docs/infrajam/PRE_EVENT_BASELINE.md`](docs/infrajam/PRE_EVENT_BASELINE.md) — state preserved before the InfraJam kickoff boundary;
+- [`LICENSING.md`](LICENSING.md) — Apache-2.0 software and CC BY 4.0 documentation/fixture boundary.
 
 ## Architecture
 

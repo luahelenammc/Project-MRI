@@ -14,4 +14,3 @@ Fixture recovery rate: **8/8 (100%)**
 | NORTHSTAR-OWNER-001 | yes | F-015 |
 | NORTHSTAR-ORPHAN-001 | yes | F-013 |
 | NORTHSTAR-SCOPE-001 | yes | F-010 |
-

@@ -1,6 +1,6 @@
 # InfraJam 2026 — opportunity and release boundary
 
-**Official source checked:** 2026-09-14 · <https://infrajam.swiftcompute.ai/>
+**Official source checked:** 2026-09-16 · <https://infrajam.swiftcompute.ai/>
 
 **Canonical project repository:** <https://github.com/luahelenammc/Project-MRI>
 
@@ -9,6 +9,8 @@
 The landing page describes InfraJam 2026 as a Swift Compute hackathon running September 19–20, 2026, with virtual and in-person participation, free entry, access to GPU cloud resources for registered participants, and a US$2,000 prize pool. It says virtual participants can fully participate online with equal access to prizes, allows solo participation and describes teams of up to four.
 
 The published judging dimensions are innovation, technical complexity, usefulness and presentation. The listed tracks include Open Source, Developer Experience, AI/ML Infrastructure, Cloud Native, Security & Privacy and Wild Card.
+
+The page currently shows registration/check-in at 09:00 on September 19, opening at 10:00, team formation at 11:00 and “Hacking Begins!” at 12:00. It says registered participants receive GPU-cloud credentials and setup instructions before the event, but it does not publish a separate registration cutoff, final submission deadline, pre-existing-code rule, detailed IP terms, required license, submission form or explicit Swift Compute-use requirement.
 
 ## Selected route
 
@@ -24,7 +26,7 @@ Rejected as primary routes:
 
 The current public page does not expose a separate registration cutoff, final submission deadline, project form, source-code requirement, license requirement, IP transfer term, track-specific constraint, pre-existing-code rule or requirement to use Swift Compute. It does expose the registration form and a plain good-faith participation statement. These absences are recorded as unverified, not as permissions.
 
-Registration, acceptance of any binding terms, receipt of credentials and final submission remain human actions. This repository is prepared before those actions and makes no claim that Moon is registered, accepted, a finalist or a winner.
+Registration, acceptance of any binding terms, receipt of credentials and final submission remain human actions. A read-only Gmail check on 2026-09-16 found no InfraJam or Swift Compute registration/credential email, so this repository makes no claim that Moon is registered, accepted, a finalist or a winner.
 
 ## Swift Compute status
 

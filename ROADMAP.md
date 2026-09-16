@@ -16,6 +16,10 @@
 - measured human agreement on a consented corpus;
 - optional provider-backed extraction or document operation when it is load-bearing and verifiable.
 
+## InfraJam event-period candidate
+
+- Context Receipt export: preselected as the smallest useful event delta, but deferred until organizer rules or kickoff evidence makes the timing compatible with pre-existing-code requirements.
+
 ## Deliberately deferred
 
 - autonomous mutation;
@@ -24,4 +28,3 @@
 - multi-tenant hosting;
 - compliance certification;
 - GPU integration without a real workload.
-

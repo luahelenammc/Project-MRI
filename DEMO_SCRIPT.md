@@ -2,6 +2,10 @@
 
 Audience: an InfraJam judge who has never seen Moon Source or MSL.
 
+## 30-second version
+
+> AI teams keep adding context, but more context can make an assistant more confidently wrong when old decisions and current instructions coexist. Project MRI scans a project’s source material, finds contradictions and stale authority with exact evidence, builds an inspectable source-of-truth blueprint, and keeps the final authority decision human. The public build is reproducible, tested and open source.
+
 ## 0:00–0:20 — Frame the problem
 
 Say:
@@ -56,4 +60,3 @@ Close with:
 - If review state becomes confusing, click **Reset review state**.
 - If the browser path is unavailable, run `python -m mri demo --output out/demo` and show `out/demo/report.md` plus `python -m mri eval fixtures/northstar --output evals/northstar`.
 - Do not present the optional provider adapter as live. Do not claim model accuracy.
-
