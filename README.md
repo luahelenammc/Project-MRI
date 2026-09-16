@@ -31,6 +31,8 @@ python server.py
 
 Open `http://127.0.0.1:8000`, click **Start scan**, and follow one conflict from evidence to human review. The demo is local, synthetic and resettable; no account, model or GPU is required.
 
+**Boundary:** MRI exposes conflicts and proposes a review path. It does not determine truth, mutate sources or claim model accuracy.
+
 ## Why it matters
 
 AI-enabled projects accumulate plausible but incompatible instructions: an old decision survives beside a newer one, a copied rule points at stale material, two files say nearly the same thing, and nobody can say who owns the final answer. Retrieval can surface all of that without telling an assistant which source should govern.
