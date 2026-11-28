@@ -79,6 +79,9 @@
     .finding.low { border-color: #33495a; border-left-color: var(--cyan); }
     .finding-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
     .finding-title { font-weight: 750; }
+    .finding-group { margin-top: 16px; }
+    .finding-group > h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; color: #d9ddff; font-size: 14px; }
+    .group-count { color: var(--muted); font-size: 12px; font-weight: 500; }
     .severity { border-radius: 999px; padding: 2px 7px; color: #15100a; background: var(--amber); font-size: 10px; font-weight: 800; text-transform: uppercase; }
     .high .severity { color: #210b12; background: var(--red); }
     .low .severity { color: #061417; background: var(--cyan); }
@@ -94,10 +97,46 @@
     summary { cursor: pointer; color: var(--violet-2); font-size: 13px; }
     .empty { border: 1px dashed #3a4860; border-radius: 10px; padding: 28px; color: var(--muted); text-align: center; }
     .footer-note { margin-top: 20px; color: var(--faint); font-size: 12px; }
+    .case-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; margin-bottom: 14px; }
+    .case-controls label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 13px; }
+    select { width: 100%; min-height: 42px; border: 1px solid #46516b; border-radius: 8px; padding: 8px 10px; color: var(--ink); background: #0e1726; font: inherit; }
+    button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .case-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .case-flow li { min-width: 0; border: 1px solid #33405a; border-radius: 9px; padding: 10px; background: #141e31; }
+    .case-flow b { display: block; color: var(--cyan); font-size: 11px; text-transform: uppercase; }
+    .case-flow span { display: block; margin-top: 3px; font-size: 12px; }
+    .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .case-card { min-width: 0; border: 1px solid var(--line); border-radius: 11px; padding: 15px; background: #0e1726; }
+    .case-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .authority-group { margin-top: 12px; border: 1px solid var(--line); border-radius: 11px; padding: 15px; background: #0e1726; }
+    .authority-graph { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .authority-node { position: relative; border: 1px solid #46516b; border-radius: 9px; padding: 12px; background: #141e31; }
+    .authority-node + .authority-node::before { content: "same key · later date →"; display: block; margin: -1px 0 7px; color: var(--cyan); font-size: 11px; }
+    .authority-node p { margin: 8px 0; }
+    .source-ref { border-top: 1px solid var(--line); padding: 9px 0; overflow-wrap: anywhere; }
+    .source-ref:first-of-type { border-top: 0; }
+    .source-ref blockquote { margin: 5px 0 0; border-left: 2px solid var(--cyan); padding-left: 9px; color: #cbd4e1; font-size: 13px; }
+    .decision-state { display: inline-block; border: 1px solid #46516b; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+    .decision-state.approved { border-color: #3e705a; color: #b8efce; }
+    .decision-state.rejected { border-color: #70404a; color: #ffc0c7; }
+    .decision-state.unresolved { border-color: #75613e; color: #f6d393; }
+    .diff-row { display: grid; grid-template-columns: minmax(95px, .28fr) repeat(2, minmax(0, 1fr)); gap: 10px; border-top: 1px solid var(--line); padding: 11px 0; }
+    .diff-label { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .diff-value { min-width: 0; overflow-wrap: anywhere; }
+    .diff-value pre { white-space: pre-wrap; word-break: break-word; }
+    .diff-status { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
     @media (max-width: 800px) {
       .header-inner, main { width: min(100% - 26px, 1220px); }
       .hero-grid, .two-col { grid-template-columns: 1fr; }
       .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .case-flow { grid-template-columns: 1fr; }
+      .case-flow li { display: grid; grid-template-columns: 35px 1fr; align-items: baseline; gap: 8px; }
+      .case-flow b { margin: 0; }
+      .case-grid { grid-template-columns: 1fr; }
+      .authority-graph { grid-template-columns: 1fr; }
+      .case-controls { grid-template-columns: 1fr; align-items: stretch; }
+      .diff-row { grid-template-columns: 1fr 1fr; }
+      .diff-label { grid-column: 1 / -1; }
       .step:not(:last-child)::after { display: none; }
       table { display: block; overflow-x: auto; }
     }
@@ -123,9 +162,10 @@
     <section id="content" aria-live="polite"></section>
   </main>
   <script>
-    const tabs = ["Start", "Project map", "Findings", "Authority", "Blueprint", "Review", "Before / after", "Export"];
+    const tabs = ["Start", "Project map", "Findings", "Case trail", "Authority", "Blueprint", "Review", "Before / after", "Export"];
     let data = null;
     let selected = "Start";
+    let selectedFindingId = "";
     const nav = document.querySelector("#nav");
     const content = document.querySelector("#content");
     const status = document.querySelector("#status");
@@ -138,7 +178,7 @@
       return result;
     }
     function renderNav() {
-      nav.innerHTML = tabs.map(tab => `<button class="${tab === selected ? "active" : ""}" data-tab="${esc(tab)}">${esc(tab)}</button>`).join("");
+      nav.innerHTML = tabs.map(tab => `<button class="${tab === selected ? "active" : ""}" aria-current="${tab === selected ? "page" : "false"}" data-tab="${esc(tab)}">${esc(tab)}</button>`).join("");
       nav.querySelectorAll("button").forEach(button => button.onclick = () => { selected = button.dataset.tab; renderNav(); render(); });
     }
     function evidenceHtml(finding) {
@@ -171,12 +211,38 @@
     }
     function renderFindings() {
       const rows = data.findings || [];
-      content.innerHTML = `<div class="card"><h2>Evidence-backed findings</h2><p class="muted">The labels are diagnostic families, not verdicts. Review status is separate from detection.</p>${rows.length ? rows.map(findingHtml).join("") : `<div class="empty">No findings in this corpus.</div>`}</div>`;
+      const groups = Object.groupBy ? Object.groupBy(rows, item => item.finding_type) : rows.reduce((all, item) => ((all[item.finding_type] ||= []).push(item), all), {});
+      const grouped = Object.entries(groups).sort(([a], [b]) => a.localeCompare(b)).map(([type, findings]) => `<section class="finding-group" aria-labelledby="group-${esc(type)}"><h3 id="group-${esc(type)}">${esc(type.replaceAll("_", " "))}<span class="group-count">${findings.length} finding${findings.length === 1 ? "" : "s"}</span></h3>${findings.map(findingHtml).join("")}</section>`).join("");
+      content.innerHTML = `<div class="card"><h2>Evidence-backed findings</h2><p class="muted">Grouped by diagnostic family. Labels describe signals, not verdicts; review status remains a separate human decision.</p>${rows.length ? grouped : `<div class="empty">No findings in this corpus.</div>`}</div>`;
+      bindReviewButtons();
+    }
+    function renderCaseTrail() {
+      const rows = data.findings || [];
+      if (!rows.length) { content.innerHTML = `<div class="card"><h2>Case trail</h2><div class="empty">No finding is available to trace.</div></div>`; return; }
+      if (!rows.some(item => item.finding_id === selectedFindingId)) selectedFindingId = rows[0].finding_id;
+      const finding = rows.find(item => item.finding_id === selectedFindingId);
+      const review = reviewFor(finding.finding_id);
+      const objects = (data.objects || []).filter(object => finding.evidence.some(item => item.object_id && item.object_id === object.object_id));
+      const refs = (finding.evidence || []).map(item => {
+        const source = item.source || {};
+        return `<div class="source-ref"><code>${esc(source.path)}:${esc(source.line_start)}–${esc(source.line_end)}</code><span class="muted"> · ${esc(item.role || "evidence")}</span>${source.section ? `<div class="small muted">${esc(source.section)}</div>` : ""}${source.quote ? `<blockquote>${esc(source.quote)}</blockquote>` : ""}</div>`;
+      }).join("") || `<p class="muted">This finding has no source references in the returned record.</p>`;
+      const objectRows = objects.length ? objects.map(object => `<div class="source-ref"><strong>${esc(object.kind)} · ${esc(object.object_id)}</strong><div>${esc(object.text)}</div><div class="small muted">Authority candidate: ${esc(object.authority || "unknown")} · owner: ${esc(object.owner || "unknown")} · status: ${esc(object.status || "unspecified")}</div></div>`).join("") : `<p class="muted">No typed object is directly linked by this finding’s evidence. The interface does not infer an authority edge.</p>`;
+      const history = (review.history || []).map(event => `<li><span class="decision-state ${esc(event.status)}">${esc(event.status)}</span> ${esc(event.actor || "actor unspecified")} · ${esc(event.at || "time unspecified")}${event.note ? `<div class="small muted">${esc(event.note)}</div>` : ""}</li>`).join("") || `<li>No review event recorded.</li>`;
+      content.innerHTML = `<div class="card"><div class="case-controls"><div><label for="case-select">Finding to inspect</label><select id="case-select">${rows.map(item => `<option value="${esc(item.finding_id)}" ${item.finding_id === finding.finding_id ? "selected" : ""}>${esc(item.finding_id)} · ${esc(item.title)}</option>`).join("")}</select></div><div class="small muted">${esc(finding.finding_type.replaceAll("_", " "))} · ${esc(finding.severity)} signal</div></div><ol class="case-flow" aria-label="Evidence to portable output path"><li><b>01 · Source</b><span>Quoted paths and line ranges</span></li><li><b>02 · Signal</b><span>Finding with uncertainty</span></li><li><b>03 · Candidate</b><span>Only directly linked objects</span></li><li><b>04 · Human</b><span>Current review state</span></li><li><b>05 · Export</b><span>Portable report and scan record</span></li></ol><div class="case-grid"><section class="case-card" aria-labelledby="case-evidence-title"><h3 id="case-evidence-title">Source evidence</h3>${refs}</section><section class="case-card" aria-labelledby="case-finding-title"><h3 id="case-finding-title">Diagnostic signal</h3><p><strong>${esc(finding.title)}</strong></p><p class="muted">${esc(finding.reason)}</p><p class="small"><b>Proposed next step:</b> ${esc(finding.proposed_action || "None recorded.")}</p><p class="small muted"><b>Detection:</b> ${esc(finding.detection_mode)} · <b>Uncertainty:</b> ${esc(finding.uncertainty || "none recorded")}</p></section><section class="case-card" aria-labelledby="case-authority-title"><h3 id="case-authority-title">Evidence-linked authority candidates</h3>${objectRows}<p class="footer-note">Candidate fields organize the source record; they do not grant authority.</p></section><section class="case-card" aria-labelledby="case-review-title"><h3 id="case-review-title">Human review</h3><p><span class="decision-state ${esc(review.status)}">${esc(review.status)}</span> · <code>mutation_applied: ${esc(String(review.mutation_applied))}</code></p><ol>${history}</ol><p class="small muted">Approval records review intent. The original corpus remains untouched.</p><div class="actions"><button data-review="${esc(finding.finding_id)}" data-status="approved">Approve intent</button><button class="secondary" data-review="${esc(finding.finding_id)}" data-status="rejected">Reject</button><button class="secondary" data-review="${esc(finding.finding_id)}" data-status="unresolved">Defer</button></div></section></div><div class="actions"><button class="secondary" data-jump="Project map">Open inventory</button><button class="secondary" data-jump="Authority">Open authority table</button><button class="secondary" data-jump="Export">Open portable exports</button></div><p class="footer-note">This view follows only evidence and object IDs present in the scan. It does not infer causal relationships or rewrite source material.</p></div>`;
+      document.querySelector("#case-select").onchange = event => { selectedFindingId = event.target.value; renderCaseTrail(); };
+      content.querySelectorAll("[data-jump]").forEach(button => button.onclick = () => { selected = button.dataset.jump; renderNav(); render(); });
       bindReviewButtons();
     }
     function renderAuthority() {
       const objects = data.objects.filter(item => ["decision", "rule", "fact", "claim", "scope_jurisdiction_leak"].includes(item.kind));
-      content.innerHTML = `<div class="card"><h2>Extracted objects</h2><p class="muted">MRI surfaces authority and ownership as fields to inspect, not permissions it can grant.</p><table><thead><tr><th>Kind</th><th>Object</th><th>Authority</th><th>Owner</th><th>Evidence</th></tr></thead><tbody>${objects.map(item => `<tr><td><code>${esc(item.kind)}</code></td><td>${esc(item.text)}</td><td>${esc(item.authority || "unknown")}</td><td>${esc(item.owner || "unknown")}</td><td><code>${esc(item.source.path)}:${esc(item.source.line_start)}</code></td></tr>`).join("")}</tbody></table></div>`;
+      const keyed = objects.filter(item => item.kind === "decision" && item.object_key).reduce((all, item) => ((all[item.object_key] ||= []).push(item), all), {});
+      const conflicts = Object.entries(keyed).filter(([, items]) => items.length > 1).sort(([a], [b]) => a.localeCompare(b));
+      const graph = conflicts.length ? conflicts.map(([key, items]) => {
+        const ordered = items.slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        return `<section class="authority-group" aria-labelledby="authority-${esc(key)}"><h3 id="authority-${esc(key)}">Competing records · decision key <code>${esc(key)}</code></h3><p class="small muted">Each node shares the extracted decision key. Order is chronological by recorded date; it does not assert that one record supersedes another or is approved.</p><ol class="authority-graph">${ordered.map(item => `<li class="authority-node"><span class="decision-state ${esc(item.status || "unresolved")}">${esc(item.status || "status unspecified")}</span><p><strong>${esc(item.text)}</strong></p><div class="small muted">Recorded date: ${esc(item.date || "not recorded")} · authority field: ${esc(item.authority || "unknown")} · owner field: ${esc(item.owner || "unknown")}</div><p class="small"><code>${esc(item.source.path)}:${esc(item.source.line_start)}–${esc(item.source.line_end)}</code></p></li>`).join("")}</ol></section>`;
+      }).join("") : `<p class="muted">No repeated decision keys are present, so no competing-record group can be drawn.</p>`;
+      content.innerHTML = `<div class="card"><h2>Authority and competing records</h2><p class="muted">The map groups only decision records that carry the same extracted key. Date order is descriptive, not a verdict. Owner and authority fields remain evidence to inspect.</p>${graph}</div><div class="card"><h2>Extracted objects</h2><p class="muted">MRI surfaces authority and ownership as fields to inspect, not permissions it can grant.</p><table><thead><tr><th>Kind</th><th>Object</th><th>Authority</th><th>Owner</th><th>Evidence</th></tr></thead><tbody>${objects.map(item => `<tr><td><code>${esc(item.kind)}</code></td><td>${esc(item.text)}</td><td>${esc(item.authority || "unknown")}</td><td>${esc(item.owner || "unknown")}</td><td><code>${esc(item.source.path)}:${esc(item.source.line_start)}</code></td></tr>`).join("")}</tbody></table></div>`;
     }
     function renderBlueprint() {
       const blueprint = data.blueprint || {};
@@ -187,7 +253,16 @@
     }
     function renderBeforeAfter() {
       const result = data.before_after || {};
-      content.innerHTML = `<div class="two-col"><div class="card"><h2>Before</h2><pre>${esc(JSON.stringify(result.before || {}, null, 2))}</pre></div><div class="card"><h2>After</h2><pre>${esc(JSON.stringify(result.after || {}, null, 2))}</pre></div></div><div class="card"><h2>Fixed question set</h2><p>${esc(result.task || "")}</p><p class="muted">${esc(result.why || "")}</p><div class="metrics">${Object.entries(result.metrics || {}).map(([key, value]) => `<div class="metric"><strong>${esc(value)}</strong><span>${esc(key.replaceAll("_", " "))}</span></div>`).join("")}</div><p class="footer-note">This is a deterministic proxy over the fixture, not a model benchmark.</p></div>`;
+      const before = result.before || {};
+      const after = result.after || {};
+      const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
+      const rows = keys.map(key => {
+        const left = before[key]; const right = after[key];
+        const same = JSON.stringify(left) === JSON.stringify(right);
+        const value = item => item === undefined ? "Not present" : typeof item === "string" ? item : JSON.stringify(item, null, 2);
+        return `<div class="diff-row"><div class="diff-label">${esc(key.replaceAll("_", " "))}<span class="diff-status">${same ? "Unchanged" : "Changed"}</span></div><div class="diff-value"><span class="small muted">Before</span><pre>${esc(value(left))}</pre></div><div class="diff-value"><span class="small muted">After</span><pre>${esc(value(right))}</pre></div></div>`;
+      }).join("");
+      content.innerHTML = `<div class="card"><h2>Before / after comparison</h2><p class="muted">Field-level comparison of a deterministic fixture proxy. A changed candidate is not an approval and is not a model benchmark.</p>${rows || `<div class="empty">No comparable fields are present.</div>`}</div><div class="card"><h2>Fixed question set</h2><p>${esc(result.task || "")}</p><p class="muted">${esc(result.why || "")}</p><div class="metrics">${Object.entries(result.metrics || {}).map(([key, value]) => `<div class="metric"><strong>${esc(value)}</strong><span>${esc(key.replaceAll("_", " "))}</span></div>`).join("")}</div><p class="footer-note">This is a deterministic proxy over the fixture, not a model benchmark.</p></div>`;
     }
     function renderExport() {
       content.innerHTML = `<div class="card"><h2>Portable output</h2><p class="muted">Download the Markdown report or inspect the machine-readable scan result generated by the same pipeline.</p><div class="actions"><a class="button" href="/api/report.md" download="project-mri-report.md">Download report.md</a><a class="button secondary" href="/api/scan" target="_blank" rel="noreferrer">Open scan.json view</a></div><details><summary>Claim ceiling</summary><p class="muted">This build demonstrates bounded deterministic diagnostics, evidence references and human review states. It does not establish autonomous repair, adoption, compliance, production readiness or general model accuracy.</p></details></div>`;
@@ -197,6 +272,7 @@
       if (selected === "Start") renderStart();
       else if (selected === "Project map") renderProjectMap();
       else if (selected === "Findings") renderFindings();
+      else if (selected === "Case trail") renderCaseTrail();
       else if (selected === "Authority") renderAuthority();
       else if (selected === "Blueprint") renderBlueprint();
       else if (selected === "Review") renderReview();

@@ -8,6 +8,10 @@ Project MRI shows what an AI system is being asked to trust before that context 
 
 > We do not just give AI more context. We build the source it should trust.
 
+![Flow from a bounded folder or ZIP through evidence and human review to a portable report.](assets/mri-pipeline.svg)
+
+*Illustrative architecture diagram, not a screenshot of the running application.*
+
 MRI accepts a bounded folder or ZIP of Markdown/text files and produces an inspectable context map:
 
 1. inventory and hashes;
@@ -29,7 +33,7 @@ python -m mri demo --output out/demo
 python server.py
 ```
 
-Open `http://127.0.0.1:8000`, click **Start scan**, and follow one conflict from evidence to human review. The demo is local, synthetic and resettable; no account, model or GPU is required.
+Open `http://127.0.0.1:8000`, click **Start scan**, then open **Case trail** to trace one finding from its quoted source lines through directly linked objects and human review to the portable report. **Authority** groups records only by their extracted shared decision key and dates; it does not infer supersession. Findings are grouped by diagnostic family, and the before/after view compares fields explicitly. The demo is local, synthetic and resettable; no account, model or GPU is required.
 
 **Boundary:** MRI exposes conflicts and proposes a review path. It does not determine truth, mutate sources or claim model accuracy.
 
@@ -39,11 +43,11 @@ AI-enabled projects accumulate plausible but incompatible instructions: an old d
 
 MRI makes the conflict visible, preserves the evidence, and leaves the consequential decision with a human.
 
-## Competition route
+## Historical opportunity context
 
-This repository is the Project MRI reference build prepared for the **InfraJam 2026 Open Source track**. The project also demonstrates Developer Experience value through a CLI, a resettable local demo and machine-readable output, but it is not presented as a GPU platform.
+This repository was prepared as the Project MRI reference build for the **InfraJam 2026 Open Source track**. The announced September 19–20, 2026 event window has passed. This repository does not establish registration, attendance, submission or outcome. The project also demonstrates Developer Experience value through a CLI, a resettable local demo and machine-readable output, but it is not presented as a GPU platform.
 
-The official event surface currently describes a free, virtual-plus-in-person hackathon on September 19–20, 2026, with solo participation permitted, teams of up to four and equal prize access for virtual participants. Registration, terms and final submission remain human actions. See [`INFRAJAM_2026.md`](INFRAJAM_2026.md) for the dated rule boundary.
+The official event surface was checked on 2026-09-16 and then described a free, virtual-plus-in-person hackathon, solo participation, teams of up to four and equal prize access for virtual participants. Those details are a dated record, not current event availability. See [`INFRAJAM_2026.md`](INFRAJAM_2026.md) for the source date and rule boundary.
 
 Canonical repository: <https://github.com/luahelenammc/Project-MRI>.
 
@@ -81,6 +85,9 @@ The server is intentionally local-only and binds to `127.0.0.1`. Use `MRI_PORT=8
 - schema and evidence validation;
 - proposal-only repair planning;
 - approve, reject and unresolved review states;
+- grouped finding families and a case trail joining only explicit source references, typed-object IDs and human review;
+- a dated competing-record map grouped only by explicit shared decision keys, with no inferred supersession;
+- a field-level before/after comparison over the fixed synthetic question set;
 - deterministic reset;
 - a Northstar fixture recovering 8/8 predeclared families;
 - a real negative corpus with zero findings;
@@ -98,6 +105,8 @@ The 8/8 number is fixture recovery, not model accuracy, benchmark superiority or
 - [`LICENSING.md`](LICENSING.md) — Apache-2.0 software and CC BY 4.0 documentation/fixture boundary.
 
 ## Architecture
+
+The interactive **Case trail** is a view over the existing scan record: each candidate relationship is shown only when the diagnostic carries a matching object ID. Missing links stay explicit, and review never changes the input corpus.
 
 ```mermaid
 flowchart LR
@@ -133,6 +142,7 @@ The optional provider adapter in [`docs/optional-provider-adapter.md`](docs/opti
 Project MRI is a derived/reference implementation of a bounded slice of Moon Source’s public context-governance principles. It is intentionally understandable without requiring knowledge of MSL, the Lunar Citadel or private Moon sources.
 
 - Moon Source: <https://github.com/luahelenammc/Moon-Source>
+- Visual Semantic Projection guide candidate, pinned to source commit `b5a0df7dba2bdbccd57799140a73012d5ee57af7`: <https://github.com/luahelenammc/Moon-Source/blob/b5a0df7dba2bdbccd57799140a73012d5ee57af7/docs/CONVERSATION_NATIVE_VISUAL_EXPLANATION.md>. The case view uses it as a design reference; MRI does not vendor the guide or require the source branch at runtime.
 - Public architecture surface: <https://www.luahelena.com.br/moonsource/?lang=en>
 - Professional context: <https://www.luahelena.com.br/ia/?lang=en>
 
