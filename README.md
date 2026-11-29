@@ -8,6 +8,8 @@ Project MRI shows what an AI system is being asked to trust before that context 
 
 > We do not just give AI more context. We build the source it should trust.
 
+**Exploring the wider Moon AI ecosystem?** Start with the [Personalized AI Setup Bootstrap](https://github.com/luahelenammc/Moon-Cortex/blob/main/AI_ECOSYSTEM_BOOTSTRAP.md), a copy-ready guide that maps the four public architectures to your own AI workflows.
+
 ![Flow from a bounded folder or ZIP through evidence and human review to a portable report.](assets/mri-pipeline.svg)
 
 *Illustrative architecture diagram, not a screenshot of the running application.*
